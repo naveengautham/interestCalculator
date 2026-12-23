@@ -62,12 +62,16 @@ export function CalculatorForm({
 }: Props) {
   const isLoan = mode === 'loan'
   return (
-    <form className="card form" onSubmit={(event) => event.preventDefault()} noValidate>
+    <form className="card form" aria-labelledby="form-heading" onSubmit={(event) => event.preventDefault()} noValidate>
+      <h2 id="form-heading" className="section-title">Your details</h2>
       <fieldset className="modes">
         <legend>What do you want to calculate?</legend>
         <label className={isLoan ? 'mode active' : 'mode'}>
           <input type="radio" name="mode" value="loan" checked={isLoan} onChange={() => onModeChange('loan')} />
-          Loan repayment
+          <span className="mode-text">
+            <span className="mode-title">Loan repayment</span>
+            <span className="mode-desc">Monthly payment and total interest</span>
+          </span>
         </label>
         <label className={!isLoan ? 'mode active' : 'mode'}>
           <input
@@ -77,7 +81,10 @@ export function CalculatorForm({
             checked={!isLoan}
             onChange={() => onModeChange('investment')}
           />
-          Investment growth
+          <span className="mode-text">
+            <span className="mode-title">Investment growth</span>
+            <span className="mode-desc">What your money grows to</span>
+          </span>
         </label>
       </fieldset>
 
@@ -122,7 +129,7 @@ export function CalculatorForm({
         error={errors.years}
         onChange={(v) => onValueChange('years', v)}
       />
-      <p className="hint">Results update as you type. Interest is compounded monthly.</p>
+      <p className="note">Results update as you type. Interest is compounded monthly.</p>
     </form>
   )
 }

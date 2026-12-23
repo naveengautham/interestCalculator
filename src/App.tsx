@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
 import { CalculatorForm } from './components/CalculatorForm'
+import { ChartDefs } from './components/chart3d'
 import { Charts } from './components/Charts'
+import { HeroIllustration } from './components/Illustrations'
 import { ScheduleTable } from './components/ScheduleTable'
 import { SummaryCards } from './components/SummaryCards'
 import { calculate, parseNumber, validate, type FormValues, type Mode } from './lib/calculations'
@@ -33,9 +35,16 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#results">Skip to results</a>
-      <header className="site-header">
-        <h1>Interest &amp; Loan Calculator</h1>
-        <p>Enter an amount, a rate and a term. See what you pay or earn, in plain charts.</p>
+      <ChartDefs />
+      <header className="hero">
+        <div className="hero-inner">
+          <div className="hero-copy">
+            <p className="eyebrow">Free · No sign-up · Runs in your browser</p>
+            <h1>Interest &amp; Loan Calculator</h1>
+            <p className="lead">Enter an amount, a rate and a term. See what you pay or earn, in clear charts.</p>
+          </div>
+          <HeroIllustration />
+        </div>
       </header>
       <main className="layout">
         <CalculatorForm
